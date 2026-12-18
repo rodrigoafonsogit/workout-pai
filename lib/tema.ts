@@ -39,3 +39,8 @@ export function duracaoEstimada(exercicios: Exercicio[]) {
 
 export const serieCompleta = (feitas: boolean[] | undefined, n: number) =>
   n > 0 && Array.from({ length: n }).every((_, i) => feitas?.[i]);
+
+/** Grupos musculares de um treino, pela ordem em que aparecem. */
+export function gruposDe(exercicios: Exercicio[]) {
+  return [...new Set(exercicios.map((e) => e.grupo).filter((g): g is NonNullable<typeof g> => !!g))];
+}

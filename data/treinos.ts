@@ -7,6 +7,8 @@
  *     Copia um bloco { ... } dentro de `exercicios` e muda os valores.
  *     - id:          único dentro do treino, sem espaços (ex.: "supino-plano")
  *     - nome:        o que aparece no ecrã
+ *     - grupo:       (opcional) músculo principal: "Peito", "Costas", "Ombros",
+ *                    "Bíceps", "Tríceps", "Pernas", "Gémeos" ou "Abdominais"
  *     - series:      número de séries (gera as bolinhas para marcar)
  *     - repeticoes:  texto livre: "10", "8-10", "30 seg", "até à falha"
  *     - descansoSeg: (opcional) segundos de descanso → ativa o temporizador
@@ -36,9 +38,12 @@
 
 export type Video = { label: string; url: string };
 
+export type Grupo = "Peito" | "Costas" | "Ombros" | "Bíceps" | "Tríceps" | "Pernas" | "Gémeos" | "Abdominais";
+
 export type Exercicio = {
   id: string;
   nome: string;
+  grupo?: Grupo;
   series: number;
   repeticoes: string;
   descansoSeg?: number;
@@ -66,6 +71,7 @@ export const treinos: Treino[] = [
       {
         id: "supino-maquina",
         nome: "Supino na máquina",
+        grupo: "Peito",
         series: 4,
         repeticoes: "8-10",
         descansoSeg: 120,
@@ -75,6 +81,7 @@ export const treinos: Treino[] = [
       {
         id: "supino-halteres",
         nome: "Supino plano com halteres",
+        grupo: "Peito",
         series: 3,
         repeticoes: "10-12",
         descansoSeg: 90,
@@ -84,6 +91,7 @@ export const treinos: Treino[] = [
       {
         id: "peck-deck",
         nome: "Peck deck (aberturas na máquina)",
+        grupo: "Peito",
         series: 3,
         repeticoes: "12",
         descansoSeg: 60,
@@ -93,6 +101,7 @@ export const treinos: Treino[] = [
       {
         id: "press-ombros-maquina",
         nome: "Press de ombros na máquina",
+        grupo: "Ombros",
         series: 3,
         repeticoes: "10-12",
         descansoSeg: 90,
@@ -105,6 +114,7 @@ export const treinos: Treino[] = [
       {
         id: "elevacoes-laterais",
         nome: "Elevações laterais",
+        grupo: "Ombros",
         series: 3,
         repeticoes: "12-15",
         descansoSeg: 60,
@@ -114,6 +124,7 @@ export const treinos: Treino[] = [
       {
         id: "triceps-corda",
         nome: "Tríceps na polia",
+        grupo: "Tríceps",
         series: 3,
         repeticoes: "12",
         descansoSeg: 60,
@@ -136,6 +147,7 @@ export const treinos: Treino[] = [
       {
         id: "puxada-frente",
         nome: "Puxada à frente na máquina",
+        grupo: "Costas",
         series: 4,
         repeticoes: "10",
         descansoSeg: 90,
@@ -145,6 +157,7 @@ export const treinos: Treino[] = [
       {
         id: "remada-sentada-maquina",
         nome: "Remada sentada na máquina",
+        grupo: "Costas",
         series: 4,
         repeticoes: "10-12",
         descansoSeg: 90,
@@ -154,6 +167,7 @@ export const treinos: Treino[] = [
       {
         id: "remada-baixa-polia",
         nome: "Remada baixa na polia",
+        grupo: "Costas",
         series: 3,
         repeticoes: "10-12",
         descansoSeg: 90,
@@ -163,6 +177,7 @@ export const treinos: Treino[] = [
       {
         id: "deltoide-posterior",
         nome: "Peck deck invertido (ombro posterior)",
+        grupo: "Ombros",
         series: 3,
         repeticoes: "12-15",
         descansoSeg: 60,
@@ -172,6 +187,7 @@ export const treinos: Treino[] = [
       {
         id: "curl-scott",
         nome: "Curl de bíceps na máquina Scott",
+        grupo: "Bíceps",
         series: 3,
         repeticoes: "10-12",
         descansoSeg: 60,
@@ -181,37 +197,47 @@ export const treinos: Treino[] = [
     ],
   },
 
-  // ───────────────────────── SEXTA — MISTO ─────────────────────────
+  // ──────────────────── SEXTA — PERNAS E BRAÇOS ────────────────────
   {
     slug: "misto",
     dia: "Sexta",
-    titulo: "Misto",
-    descricao: "Um pouco de tudo: empurrar, puxar e abdominais",
+    titulo: "Pernas e braços",
+    descricao: "Pernas, bíceps, tríceps e abdominais",
     exercicios: [
       {
-        id: "remada-baixa-polia",
-        nome: "Remada baixa na polia",
+        id: "hack-squat",
+        nome: "Hack squat",
+        grupo: "Pernas",
         series: 3,
-        repeticoes: "12",
-        descansoSeg: 90,
-        notas: "Costas direitas e joelhos ligeiramente fletidos. Puxa até à barriga sem balançar o tronco.",
-        videos: [{ label: "Explicação", url: "/videos/remada-baixa-polia.mp4" }],
+        repeticoes: "10",
+        descansoSeg: 120,
+        notas: "Costas e cabeça bem encostadas. Pés à largura dos ombros. Desce até os joelhos fazerem 90° e empurra com os calcanhares, sem trancar os joelhos em cima.",
+        videos: [{ label: "Pai a fazer", url: "/videos/hack-squat-pai.mp4" }],
       },
       {
-        id: "press-ombros-maquina",
-        nome: "Press de ombros na máquina",
+        id: "cadeira-extensora",
+        nome: "Cadeira extensora",
+        grupo: "Pernas",
         series: 3,
         repeticoes: "12",
-        descansoSeg: 90,
-        notas: "Costas encostadas. Não arquear a lombar nem trancar os cotovelos em cima.",
-        videos: [
-          { label: "Explicação", url: "/videos/press-ombros-maquina.mp4" },
-          { label: "Pai a fazer", url: "/videos/press-ombros-maquina-pai.mp4" },
-        ],
+        descansoSeg: 60,
+        notas: "Joelho alinhado com o eixo da máquina e o rolo logo acima do tornozelo. Estica as pernas, segura 1 segundo em cima e desce devagar.",
+        videos: [{ label: "Pai a fazer", url: "/videos/cadeira-extensora-pai.mp4" }],
+      },
+      {
+        id: "gemeos-prensa",
+        nome: "Gémeos na prensa",
+        grupo: "Gémeos",
+        series: 3,
+        repeticoes: "15",
+        descansoSeg: 45,
+        notas: "Só a ponta dos pés na plataforma, joelhos esticados mas sem trancar. Empurra o mais alto possível, pausa em cima e desce até sentir esticar.",
+        videos: [{ label: "Pai a fazer", url: "/videos/gemeos-prensa-pai.mp4" }],
       },
       {
         id: "curl-halteres",
         nome: "Curl de bíceps com halteres",
+        grupo: "Bíceps",
         series: 3,
         repeticoes: "10-12",
         descansoSeg: 60,
@@ -221,6 +247,7 @@ export const treinos: Treino[] = [
       {
         id: "triceps-corda",
         nome: "Tríceps na polia",
+        grupo: "Tríceps",
         series: 3,
         repeticoes: "12",
         descansoSeg: 60,
@@ -233,6 +260,7 @@ export const treinos: Treino[] = [
       {
         id: "abdominais",
         nome: "Abdominais (crunch)",
+        grupo: "Abdominais",
         semPeso: true,
         series: 3,
         repeticoes: "15",

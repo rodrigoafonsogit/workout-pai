@@ -323,7 +323,7 @@ export default function TreinoView({ treino }: { treino: Treino }) {
 
       {/* Temporizador */}
       {(temp || terminou) && (
-        <div className="anim-subir fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="anim-subir fixo-app fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <div className="mx-auto max-w-xl overflow-hidden rounded-[26px] border border-line bg-bar shadow-[0_10px_40px_rgba(0,0,0,0.2)] backdrop-blur-2xl">
             {temp ? (
               <>
@@ -483,7 +483,10 @@ function CartaoExercicio({
         >
           {feito ? <Visto className="h-5 w-5" /> : numero}
         </span>
-        <h2 className="flex-1 text-[24px] font-extrabold leading-tight">{ex.nome}</h2>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-[24px] font-extrabold leading-tight">{ex.nome}</h2>
+          {ex.grupo && <p className="mt-0.5 text-[15px] font-semibold text-label-2">{ex.grupo}</p>}
+        </div>
         {feito && (
           <button onClick={onFechar} className="h-9 rounded-full bg-fill px-3 text-[15px] font-semibold active:bg-fill-strong">
             Fechar

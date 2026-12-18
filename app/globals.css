@@ -68,8 +68,9 @@
   --color-green-ring: var(--green-ring);
   --color-icone: var(--icone);
   --color-icone-soft: var(--icone-soft);
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  /* No iPhone usa a fonte do sistema (SF); nos outros aparelhos usa a Inter. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-inter), system-ui,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
@@ -109,3 +110,21 @@ body {
 /* Remove as setas dos campos numéricos */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ── Ecrãs grandes: painel de apresentação à esquerda, app à direita ── */
+.painel-projeto {
+  background:
+    radial-gradient(60rem 40rem at -10% -10%, rgba(34, 197, 94, 0.22), transparent 60%),
+    radial-gradient(40rem 30rem at 110% 110%, rgba(34, 197, 94, 0.10), transparent 60%),
+    #0b0f0c;
+  color-scheme: dark;
+}
+@media (min-width: 1024px) {
+  .coluna-app {
+    margin-left: 50%;
+    min-height: 100dvh;
+    border-left: 1px solid var(--line);
+  }
+  /* Elementos fixos (temporizador) ficam dentro da coluna da app. */
+  .fixo-app { left: 50% !important; }
+}
